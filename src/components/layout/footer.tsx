@@ -8,7 +8,7 @@ const Footer = () => {
       <div className="container mx-auto px-4 py-6">
         <div className="flex flex-col items-center justify-between gap-4 sm:flex-row">
           <p className="text-sm text-muted-foreground">
-            &copy; {new Date().getFullYear()} OrbiQ Digital Services. All rights reserved.
+            &copy; {new Date().getFullYear()} OrbiQ. All rights reserved.
           </p>
           <div className="flex items-center gap-2">
             <Button variant="ghost" size="icon" asChild>
@@ -22,12 +22,12 @@ const Footer = () => {
               </Link>
             </Button>
             <Button variant="ghost" size="icon" asChild>
-               <Link href="https://www.linkedin.com/company/orbiq-solutions" target="_blank" aria-label="LinkedIn">
+              <Link href="https://www.linkedin.com/company/orbiq-solutions" target="_blank" aria-label="LinkedIn">
                 <Linkedin className="h-4 w-4" />
               </Link>
             </Button>
-             <Button variant="ghost" size="icon" asChild>
-               <Link href="https://linktr.ee/OrbiQSolutions" target="_blank" aria-label="Linktree">
+            <Button variant="ghost" size="icon" asChild>
+              <Link href="https://linktr.ee/OrbiQSolutions" target="_blank" aria-label="Linktree">
                 <LinkIcon className="h-4 w-4" />
               </Link>
             </Button>
