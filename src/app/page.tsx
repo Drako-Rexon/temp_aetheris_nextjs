@@ -21,7 +21,7 @@ export default function Home() {
           <Portfolio />
         </section>
         <div className="container mx-auto max-w-5xl px-4">
-           <Separator />
+          <Separator />
         </div>
         <WebDevelopmentSection />
         <AppDevelopmentSection />
@@ -29,13 +29,13 @@ export default function Home() {
         <BrandStrategySection />
         <AgileConsultingSection />
         <div className="container mx-auto max-w-5xl px-4">
-           <Separator />
+          <Separator />
         </div>
         <section id="testimonials" className="py-16 sm:py-20">
           <Testimonials />
         </section>
         <div className="container mx-auto max-w-5xl px-4">
-           <Separator />
+          <Separator />
         </div>
         <section id="contact" className="py-16 sm:py-20">
           <Contact />
