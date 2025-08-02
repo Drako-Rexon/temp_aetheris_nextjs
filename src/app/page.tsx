@@ -5,6 +5,10 @@ import Testimonials from '@/components/sections/testimonials';
 import Portfolio from '@/components/sections/portfolio';
 import Contact from '@/components/sections/contact';
 import { Separator } from '@/components/ui/separator';
+import WebDevelopmentSection from '@/components/sections/services/web-development';
+import UiUxDesignSection from '@/components/sections/services/ui-ux-design';
+import BrandStrategySection from '@/components/sections/services/brand-strategy';
+import AgileConsultingSection from '@/components/sections/services/agile-consulting';
 
 export default function Home() {
   return (
@@ -15,6 +19,13 @@ export default function Home() {
         <section id="portfolio" className="py-16 sm:py-20">
           <Portfolio />
         </section>
+        <div className="container mx-auto max-w-5xl px-4">
+           <Separator />
+        </div>
+        <WebDevelopmentSection />
+        <UiUxDesignSection />
+        <BrandStrategySection />
+        <AgileConsultingSection />
         <div className="container mx-auto max-w-5xl px-4">
            <Separator />
         </div>

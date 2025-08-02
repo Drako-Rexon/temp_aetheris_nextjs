@@ -4,14 +4,26 @@ import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
-import { Menu, Orbit } from 'lucide-react';
+import { Menu, Orbit, ChevronDown } from 'lucide-react';
 import { ThemeSwitcher } from '@/components/theme-switcher';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu';
 
 const navLinks = [
   { href: '/#portfolio', label: 'Portfolio' },
   { href: '/#testimonials', label: 'Testimonials' },
   { href: '/#contact', label: 'Contact' },
-  { href: '/services', label: 'Services' },
+];
+
+const servicesLinks = [
+  { href: '/#web-development', label: 'Web Development' },
+  { href: '/#ui-ux-design', label: 'UI/UX Design' },
+  { href: '/#brand-strategy', label: 'Brand Strategy' },
+  { href: '/#agile-consulting', label: 'Agile Consulting' },
 ];
 
 const Header = () => {
@@ -51,6 +63,18 @@ const Header = () => {
               {link.label}
             </Link>
           ))}
+          <DropdownMenu>
+            <DropdownMenuTrigger className="flex items-center text-sm font-medium text-muted-foreground transition-colors hover:text-primary focus:outline-none">
+              Services <ChevronDown className="ml-1 h-4 w-4" />
+            </DropdownMenuTrigger>
+            <DropdownMenuContent>
+              {servicesLinks.map((link) => (
+                <DropdownMenuItem key={link.href} asChild>
+                  <Link href={link.href}>{link.label}</Link>
+                </DropdownMenuItem>
+              ))}
+            </DropdownMenuContent>
+          </DropdownMenu>
           <ThemeSwitcher />
         </nav>
         <div className="md:hidden">
@@ -77,6 +101,19 @@ const Header = () => {
                     {link.label}
                   </Link>
                 ))}
+                <div className="text-lg font-medium text-foreground">Services</div>
+                  <div className="flex flex-col gap-4 pl-4">
+                    {servicesLinks.map((link) => (
+                      <Link
+                        key={link.href}
+                        href={link.href}
+                        onClick={closeMobileMenu}
+                        className="text-base font-medium text-muted-foreground transition-colors hover:text-primary"
+                      >
+                        {link.label}
+                      </Link>
+                    ))}
+                  </div>
                  <div className="mt-4">
                     <ThemeSwitcher />
                 </div>

@@ -1,9 +1,11 @@
-import type {NextConfig} from 'next';
+import type { NextConfig } from 'next';
 
 require('dotenv').config({ path: './.env' });
 
 const nextConfig: NextConfig = {
   /* config options here */
+  output: 'export',
+  trailingSlash: true,
   typescript: {
     ignoreBuildErrors: true,
   },
@@ -11,6 +13,7 @@ const nextConfig: NextConfig = {
     ignoreDuringBuilds: true,
   },
   images: {
+    unoptimized: true,
     remotePatterns: [
       {
         protocol: 'https',

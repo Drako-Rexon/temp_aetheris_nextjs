@@ -14,12 +14,12 @@ import {z} from 'genkit';
 const HighlightRelevantTestimonialsInputSchema = z.object({
   testimonials: z
     .array(
-      z.string().describe('A client testimonial about OrbiQ Digital Services.')
+      z.string().describe('A client testimonial about OrbiQ.')
     )
     .describe('A list of client testimonials.'),
   services: z
-    .array(z.string().describe('A service offered by OrbiQ Digital Services.'))
-    .describe('A list of services offered by OrbiQ Digital Services.'),
+    .array(z.string().describe('A service offered by OrbiQ.'))
+    .describe('A list of services offered by OrbiQ.'),
 });
 export type HighlightRelevantTestimonialsInput = z.infer<typeof HighlightRelevantTestimonialsInputSchema>;
 
@@ -42,7 +42,7 @@ const prompt = ai.definePrompt({
   name: 'highlightRelevantTestimonialsPrompt',
   input: {schema: HighlightRelevantTestimonialsInputSchema},
   output: {schema: HighlightRelevantTestimonialsOutputSchema},
-  prompt: `You are an expert marketing assistant specializing in highlighting client testimonials that best showcase the services offered by OrbiQ Digital Services.
+  prompt: `You are an expert marketing assistant specializing in highlighting client testimonials that best showcase the services offered by OrbiQ.
 
 You will receive a list of testimonials and a list of services.
 

@@ -7,7 +7,7 @@ const Footer = () => {
       <div className="container mx-auto px-4 py-6">
         <div className="flex flex-col items-center justify-between gap-4 sm:flex-row">
           <p className="text-sm text-muted-foreground">
-            &copy; {new Date().getFullYear()} OrbiQ Digital Services. All rights reserved.
+            &copy; {new Date().getFullYear()} OrbiQ. All rights reserved.
           </p>
           <div className="flex items-center gap-2">
             <Button variant="ghost" size="icon" aria-label="Twitter">

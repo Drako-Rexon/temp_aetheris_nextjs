@@ -1,4 +1,4 @@
-# **App Name**: OrbiQ Digital Services
+# **App Name**: OrbiQ
 
 ## Core Features:
 
