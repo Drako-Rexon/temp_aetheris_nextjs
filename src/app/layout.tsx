@@ -4,7 +4,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { ThemeProvider } from "@/components/theme-provider";
 
 export const metadata: Metadata = {
-  title: "OrbiQ",
+  title: "OrbiQ Digital Services",
   description: "Innovative Digital Solutions for Modern Businesses",
 };
 

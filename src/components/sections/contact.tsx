@@ -28,6 +28,7 @@ import { useState, useTransition } from 'react';
 
 const services = [
   'Web Development',
+  'App Development',
   'UI/UX Design',
   'Brand Strategy',
   'Agile Consulting',

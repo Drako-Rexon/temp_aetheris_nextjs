@@ -9,12 +9,13 @@ const allTestimonials = [
   "I was blown away by the UI/UX design process. The team was collaborative, insightful, and delivered an interface our users love.",
   "Thanks to OrbiQ's SEO optimization, our website now ranks on the first page for our target keywords. Our organic traffic has tripled!",
   "The agile consulting provided by OrbiQ transformed our internal workflows. We're now more efficient and collaborative than ever before.",
-  "Working with OrbiQ on our mobile app was a fantastic experience. Their attention to detail in the UI/UX design phase was incredible.",
+  "Working with OrbiQ on our mobile app was a fantastic experience. Their attention to detail and expertise in app development was incredible.",
   "A truly professional team. They understood our vision for a new brand and executed it perfectly.",
   "Our new website is not only beautiful but also incredibly fast. The development team at OrbiQ are true experts.",
+  "The mobile app developed by OrbiQ has exceeded all our expectations. It's intuitive, fast, and has received amazing feedback from our users.",
 ];
 
-const keyServices = ['Web Development', 'UI/UX Design', 'Brand Strategy'];
+const keyServices = ['Web Development', 'UI/UX Design', 'Brand Strategy', 'App Development'];
 
 export default async function Testimonials() {
   const { relevantTestimonials } = await highlightRelevantTestimonials({
@@ -42,7 +43,7 @@ export default async function Testimonials() {
       title: 'Product Manager, Future Solutions',
       avatar: 'https://placehold.co/100x100.png',
       hint: 'asian man',
-      quote: relevantTestimonials[2] || allTestimonials[2],
+      quote: relevantTestimonials[2] || allTestimonials[5],
     },
   ];
 

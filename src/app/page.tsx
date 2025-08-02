@@ -9,6 +9,7 @@ import WebDevelopmentSection from '@/components/sections/services/web-developmen
 import UiUxDesignSection from '@/components/sections/services/ui-ux-design';
 import BrandStrategySection from '@/components/sections/services/brand-strategy';
 import AgileConsultingSection from '@/components/sections/services/agile-consulting';
+import AppDevelopmentSection from '@/components/sections/services/app-development';
 
 export default function Home() {
   return (
@@ -23,6 +24,7 @@ export default function Home() {
            <Separator />
         </div>
         <WebDevelopmentSection />
+        <AppDevelopmentSection />
         <UiUxDesignSection />
         <BrandStrategySection />
         <AgileConsultingSection />

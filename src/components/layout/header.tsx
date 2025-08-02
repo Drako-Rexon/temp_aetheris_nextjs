@@ -21,6 +21,7 @@ const navLinks = [
 
 const servicesLinks = [
   { href: '/#web-development', label: 'Web Development' },
+  { href: '/#app-development', label: 'App Development' },
   { href: '/#ui-ux-design', label: 'UI/UX Design' },
   { href: '/#brand-strategy', label: 'Brand Strategy' },
   { href: '/#agile-consulting', label: 'Agile Consulting' },
