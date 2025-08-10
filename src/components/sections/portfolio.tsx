@@ -17,7 +17,7 @@ import img2 from '../../../public/images/2.png';
 
 const portfolioItems = [
   {
-    title: 'MonkeyMadness Brand Strategy Website',
+    title: 'MonkeyMadness Website',
     description: 'We built a bold, jungle-inspired website for MonkeyMadness, blending playful animations with clean navigation to showcase their creative, data-driven brand.',
     image: img1,
     hint: 'Web app',

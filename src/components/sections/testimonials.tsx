@@ -4,9 +4,10 @@ import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/componen
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Quote, Linkedin, Twitter, PlayCircle } from 'lucide-react';
 import Link from 'next/link';
+import shubham from '../../../public/images/shubham.jpg';
 
 const allTestimonials = [
-  "OrbiQ's web development team is second to none. They built a scalable and performant site that has significantly boosted our online presence.",
+  "OrbiQ delivered the MonkeyMadness and White Heaven websites with stunning animations, clean and neat layouts, and smooth user experiences. Their attention to detail and creative execution make them the perfect choice for anyone seeking visually engaging and well-crafted websites.",
   "The brand strategy developed by OrbiQ gave our company a fresh, modern identity. We've seen a huge increase in brand recognition.",
   "I was blown away by the UI/UX design process. The team was collaborative, insightful, and delivered an interface our users love.",
   "Thanks to OrbiQ's SEO optimization, our website now ranks on the first page for our target keywords. Our organic traffic has tripled!",
@@ -40,7 +41,7 @@ type Testimonial = {
 
 
 export default async function Testimonials() {
-  
+
   const { relevantTestimonials } = await highlightRelevantTestimonials({
     testimonials: allTestimonials,
     services: keyServices,
@@ -49,40 +50,39 @@ export default async function Testimonials() {
   const testimonials: Testimonial[] = [
     {
       type: 'text',
-      name: 'Alex Johnson',
-      title: 'CEO, Tech Innovators',
-      avatar: 'https://placehold.co/150x150.png',
+      name: 'Shubham Mishra',
+      title: 'Founder, White Heaven Entertainment & Monkey Madness Pvt Ltd',
+      avatar: shubham.src,
       hint: 'man portrait',
       quote: relevantTestimonials[0] || allTestimonials[0],
       socials: {
-        linkedin: '#',
-        twitter: '#',
+        linkedin: 'https://www.linkedin.com/in/shubhammishra/',
       },
     },
-    {
-      type: 'video',
-      name: 'Samantha Lee',
-      title: 'Marketing Director, Creative Co.',
-      avatar: 'https://placehold.co/150x150.png',
-      hint: 'woman portrait',
-      quote: "OrbiQ's video production team brought our brand story to life in a way we never thought possible. Exceptional work!",
-      videoUrl: 'https://placehold.co/1280x720.mp4',
-      videoThumbnail: 'https://placehold.co/600x400.png',
-      socials: {
-        linkedin: '#',
-      },
-    },
-    {
-      type: 'text',
-      name: 'David Chen',
-      title: 'Product Manager, Future Solutions',
-      avatar: 'https://placehold.co/150x150.png',
-      hint: 'asian man',
-      quote: relevantTestimonials[2] || allTestimonials[5],
-      socials: {
-        twitter: '#',
-      },
-    },
+    // {
+    //   type: 'video',
+    //   name: 'Samantha Lee',
+    //   title: 'Marketing Director, Creative Co.',
+    //   avatar: 'https://placehold.co/150x150.png',
+    //   hint: 'woman portrait',
+    //   quote: "OrbiQ's video production team brought our brand story to life in a way we never thought possible. Exceptional work!",
+    //   videoUrl: 'https://placehold.co/1280x720.mp4',
+    //   videoThumbnail: 'https://placehold.co/600x400.png',
+    //   socials: {
+    //     linkedin: '#',
+    //   },
+    // },
+    // {
+    //   type: 'text',
+    //   name: 'David Chen',
+    //   title: 'Product Manager, Future Solutions',
+    //   avatar: 'https://placehold.co/150x150.png',
+    //   hint: 'asian man',
+    //   quote: relevantTestimonials[2] || allTestimonials[5],
+    //   socials: {
+    //     twitter: '#',
+    //   },
+    // },
   ];
 
   // React.useEffect(() => {
