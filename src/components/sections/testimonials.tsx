@@ -1,7 +1,9 @@
+import * as React from 'react';
 import { highlightRelevantTestimonials } from '@/ai/flows/highlight-relevant-testimonials';
-import { Card, CardContent } from '@/components/ui/card';
+import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import { Quote } from 'lucide-react';
+import { Quote, Linkedin, Twitter, PlayCircle } from 'lucide-react';
+import Link from 'next/link';
 
 const allTestimonials = [
   "OrbiQ's web development team is second to none. They built a scalable and performant site that has significantly boosted our online presence.",
@@ -17,35 +19,75 @@ const allTestimonials = [
 
 const keyServices = ['Web Development', 'UI/UX Design', 'Brand Strategy', 'App Development'];
 
+type Testimonial = {
+  name: string;
+  title: string;
+  avatar: string;
+  hint: string;
+  socials?: {
+    linkedin?: string;
+    twitter?: string;
+  };
+} & ({
+  type: 'text';
+  quote: string;
+} | {
+  type: 'video';
+  videoUrl: string;
+  quote: string;
+  videoThumbnail: string;
+});
+
+
 export default async function Testimonials() {
+  
   const { relevantTestimonials } = await highlightRelevantTestimonials({
     testimonials: allTestimonials,
     services: keyServices,
   });
 
-  const testimonialDetails = [
+  const testimonials: Testimonial[] = [
     {
+      type: 'text',
       name: 'Alex Johnson',
       title: 'CEO, Tech Innovators',
-      avatar: 'https://placehold.co/100x100.png',
+      avatar: 'https://placehold.co/150x150.png',
       hint: 'man portrait',
       quote: relevantTestimonials[0] || allTestimonials[0],
+      socials: {
+        linkedin: '#',
+        twitter: '#',
+      },
     },
     {
+      type: 'video',
       name: 'Samantha Lee',
       title: 'Marketing Director, Creative Co.',
-      avatar: 'https://placehold.co/100x100.png',
+      avatar: 'https://placehold.co/150x150.png',
       hint: 'woman portrait',
-      quote: relevantTestimonials[1] || allTestimonials[1],
+      quote: "OrbiQ's video production team brought our brand story to life in a way we never thought possible. Exceptional work!",
+      videoUrl: 'https://placehold.co/1280x720.mp4',
+      videoThumbnail: 'https://placehold.co/600x400.png',
+      socials: {
+        linkedin: '#',
+      },
     },
     {
+      type: 'text',
       name: 'David Chen',
       title: 'Product Manager, Future Solutions',
-      avatar: 'https://placehold.co/100x100.png',
+      avatar: 'https://placehold.co/150x150.png',
       hint: 'asian man',
       quote: relevantTestimonials[2] || allTestimonials[5],
+      socials: {
+        twitter: '#',
+      },
     },
   ];
+
+  // React.useEffect(() => {
+  //   getTestimonials().then(setTestimonials);
+  // }, []);
 
   return (
     <div className="container mx-auto px-4">
@@ -56,22 +98,47 @@ export default async function Testimonials() {
         </p>
       </div>
       <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
-        {testimonialDetails.map((testimonial, index) => (
-          <Card key={index} className="flex flex-col justify-between border-2 border-transparent transition-all hover:border-primary/50 hover:shadow-lg dark:bg-card">
-            <CardContent className="p-6">
-              <Quote className="mb-4 h-8 w-8 text-primary" />
-              <p className="text-muted-foreground italic">"{testimonial.quote}"</p>
-            </CardContent>
-            <div className="flex items-center gap-4 bg-secondary/30 p-6 dark:bg-white/5">
-              <Avatar>
+        {testimonials.map((testimonial, index) => (
+          <Card key={index} className="flex flex-col overflow-hidden transition-all duration-300 hover:shadow-xl dark:bg-card">
+            {testimonial.type === 'video' ? (
+              <a href={testimonial.videoUrl} target="_blank" rel="noopener noreferrer" className="relative group">
+                <img src={testimonial.videoThumbnail} alt={`Video testimonial from ${testimonial.name}`} className="w-full h-auto object-cover" data-ai-hint="video thumbnail" />
+                <div className="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                  <PlayCircle className="h-16 w-16 text-white" />
+                </div>
+              </a>
+            ) : (
+              <CardContent className="p-6 text-center">
+                <Quote className="mb-4 h-8 w-8 text-primary mx-auto" />
+                <p className="text-muted-foreground italic">"{testimonial.quote}"</p>
+              </CardContent>
+            )}
+            <CardFooter className="mt-auto flex flex-col items-center gap-4 bg-secondary/30 p-6 dark:bg-white/5">
+              <Avatar className="w-24 h-24 border-4 border-background shadow-md">
                 <AvatarImage src={testimonial.avatar} alt={testimonial.name} data-ai-hint={testimonial.hint} />
                 <AvatarFallback>{testimonial.name.charAt(0)}</AvatarFallback>
               </Avatar>
-              <div>
-                <p className="font-semibold">{testimonial.name}</p>
+              <div className="text-center">
+                <p className="text-xl font-bold">{testimonial.name}</p>
                 <p className="text-sm text-muted-foreground">{testimonial.title}</p>
               </div>
-            </div>
+              {testimonial.socials && (
+                <div className="flex items-center gap-2">
+                  {testimonial.socials.linkedin && (
+                    <Link href={testimonial.socials.linkedin} target="_blank">
+                      <Linkedin className="h-5 w-5 text-muted-foreground hover:text-primary transition-colors" />
+                    </Link>
+                  )}
+                  {testimonial.socials.twitter && (
+                    <Link href={testimonial.socials.twitter} target="_blank">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 16 16" className="fill-current text-muted-foreground hover:text-primary transition-colors">
+                        <path d="M12.6.75h2.454l-5.36 6.142L16 15.25h-4.937l-3.867-5.07-4.425 5.07H.316l5.733-6.57L0 .75h5.063l3.495 4.633L12.602.75Zm-.81 12.95h1.237L3.896 1.83H2.6l9.19 11.87Z" />
+                      </svg>
+                    </Link>
+                  )}
+                </div>
+              )}
+            </CardFooter>
           </Card>
         ))}
       </div>
