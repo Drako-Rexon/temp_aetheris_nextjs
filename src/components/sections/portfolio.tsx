@@ -37,7 +37,7 @@ const portfolioItems = [
   {
     title: 'SaaS Branding Initiative',
     description: 'Developed a new brand identity for a B2B software company, enhancing market presence.',
-    image: 'https://placehold.co/600x400.png',
+    image: 'https://picsum.photos/seed/branding/600/400',
     hint: 'branding',
     tags: ['Brand Strategy'],
     longDescription: 'Our team worked closely with a B2B SaaS client to craft a new brand identity from the ground up. This included market research, competitor analysis, logo design, messaging workshops, and creating a comprehensive brand style guide. The new brand was instrumental in securing a new round of funding and increasing market share.',
@@ -46,7 +46,7 @@ const portfolioItems = [
   {
     title: 'Health & Wellness Portal',
     description: 'A comprehensive web portal for a healthcare provider, focusing on accessibility and user engagement.',
-    image: 'https://placehold.co/600x400.png',
+    image: 'https://picsum.photos/seed/health/600/400',
     hint: 'digital marketing',
     tags: ['Web Development', 'UI/UX Design'],
     longDescription: 'We designed and built a WCAG-compliant web portal for a major healthcare provider. The platform provides patients with secure access to their health records, appointment scheduling, and educational resources. The user-centered design process ensured the portal is intuitive and accessible for all users, including those with disabilities.',
@@ -55,7 +55,7 @@ const portfolioItems = [
   {
     title: 'Real Estate Analytics Dashboard',
     description: 'An intuitive data visualization tool for real estate professionals to track market trends.',
-    image: 'https://placehold.co/600x400.png',
+    image: 'https://picsum.photos/seed/realestate/600/400',
     hint: 'seo optimization',
     tags: ['Web Development', 'Data Visualization'],
     longDescription: 'We created a powerful data visualization dashboard for a real estate analytics firm. The tool allows agents to track market trends, compare property values, and generate custom reports. Using D3.js, we built interactive charts and maps that make complex data easy to understand and act upon.',
@@ -69,9 +69,9 @@ export default function Portfolio() {
   const [selectedProject, setSelectedProject] = useState<PortfolioItem | null>(null);
 
   return (
-    <div className="container mx-auto px-4">
+    <div id="portfolio" className="container mx-auto px-4 py-16 sm:py-24">
       <div className="mb-12 text-center">
-        <h2 className="text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl">Our Featured Work</h2>
+        <h2 className="font-headline text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl">Our Featured Work</h2>
         <p className="mx-auto mt-4 max-w-2xl text-muted-foreground md:text-xl">
           We transform ideas into impactful digital products. Here's a glimpse of our capabilities.
         </p>

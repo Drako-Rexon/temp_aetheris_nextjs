@@ -1,9 +1,8 @@
 'use client';
 
-import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
-import type { z } from 'zod';
-import { useToast } from '@/hooks/use-toast';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { z } from 'zod';
 import { Button } from '@/components/ui/button';
 import {
   Form,
@@ -14,7 +13,6 @@ import {
   FormMessage,
 } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
-import { Textarea } from '@/components/ui/textarea';
 import {
   Select,
   SelectContent,
@@ -22,23 +20,25 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
-import { submitContactForm } from '@/lib/actions';
+import { Textarea } from '@/components/ui/textarea';
+import { useToast } from '@/hooks/use-toast';
 import { contactFormSchema } from '@/lib/schemas';
-import { useState, useTransition } from 'react';
+import { submitContactForm, type ContactFormState } from '@/lib/actions';
+import { useFormState } from 'react-dom';
+import { useEffect } from 'react';
+import { ArrowRight } from 'lucide-react';
 
 const services = [
   'Web Development',
-  'App Development',
+  'Mobile App Development',
   'UI/UX Design',
-  'Brand Strategy',
-  'Agile Consulting',
+  'Cloud & DevOps',
+  'AI & Automation',
   'Other',
 ];
 
 export default function Contact() {
   const { toast } = useToast();
-  const [isPending, startTransition] = useTransition();
-  const [formError, setFormError] = useState<string | null>(null);
 
   const form = useForm<z.infer<typeof contactFormSchema>>({
     resolver: zodResolver(contactFormSchema),
@@ -50,110 +50,117 @@ export default function Contact() {
     },
   });
 
-  function onSubmit(values: z.infer<typeof contactFormSchema>) {
-    setFormError(null);
-    startTransition(async () => {
-      const result = await submitContactForm(values);
-      if (result.success) {
-        toast({
-          title: 'Message Sent!',
-          description: "We've received your message and will get back to you shortly.",
-        });
-        form.reset();
-      } else {
-        setFormError(result.message);
-        // You could also iterate through result.errors and use form.setError
-      }
-    });
+  async function onSubmit(values: z.infer<typeof contactFormSchema>) {
+    const result = await submitContactForm(values);
+    if (result.success) {
+      toast({
+        title: 'Message Sent!',
+        description: 'Thank you for reaching out. We will get back to you shortly.',
+      });
+      form.reset();
+    } else {
+      toast({
+        variant: 'destructive',
+        title: 'Uh oh! Something went wrong.',
+        description: result.message || 'There was a problem with your request.',
+      });
+    }
   }
 
   return (
-    <div className="container mx-auto max-w-2xl px-4">
-      <div className="text-center">
-        <h2 className="text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl">
-          Let's Build Together
-        </h2>
-        <p className="mt-4 text-muted-foreground md:text-xl">
-          Have a project in mind? Fill out the form below and we'll get back to you.
-        </p>
-      </div>
-      <div className="mt-12">
-        <Form {...form}>
-          <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
-            <FormField
-              control={form.control}
-              name="name"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>Full Name</FormLabel>
-                  <FormControl>
-                    <Input placeholder="John Doe" {...field} />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
-            <FormField
-              control={form.control}
-              name="email"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>Email Address</FormLabel>
-                  <FormControl>
-                    <Input placeholder="john.doe@example.com" {...field} />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
-            <FormField
-              control={form.control}
-              name="service"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>Service of Interest</FormLabel>
-                  <Select onValueChange={field.onChange} defaultValue={field.value}>
+    <section id="contact" className="py-16 sm:py-24">
+      <div className="container mx-auto px-4">
+        <div className="text-center mb-12">
+          <h2 className="font-headline text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl">
+            Let's Build Together
+          </h2>
+          <p className="mx-auto mt-4 max-w-2xl text-muted-foreground md:text-xl">
+            Have a project in mind or just want to say hello? Drop us a line.
+          </p>
+        </div>
+        <div className="max-w-2xl mx-auto">
+          <Form {...form}>
+            <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <FormField
+                  control={form.control}
+                  name="name"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Name</FormLabel>
+                      <FormControl>
+                        <Input placeholder="Your Name" {...field} />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+                <FormField
+                  control={form.control}
+                  name="email"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Email</FormLabel>
+                      <FormControl>
+                        <Input placeholder="your.email@example.com" {...field} />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+              </div>
+              <FormField
+                control={form.control}
+                name="service"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Service of Interest</FormLabel>
+                    <Select onValueChange={field.onChange} defaultValue={field.value}>
+                      <FormControl>
+                        <SelectTrigger>
+                          <SelectValue placeholder="Select a service" />
+                        </SelectTrigger>
+                      </FormControl>
+                      <SelectContent>
+                        {services.map((service) => (
+                          <SelectItem key={service} value={service}>
+                            {service}
+                          </SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+              <FormField
+                control={form.control}
+                name="message"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Message</FormLabel>
                     <FormControl>
-                      <SelectTrigger>
-                        <SelectValue placeholder="Select a service" />
-                      </SelectTrigger>
+                      <Textarea
+                        placeholder="Tell us a little bit about your project..."
+                        className="resize-none"
+                        {...field}
+                        rows={5}
+                      />
                     </FormControl>
-                    <SelectContent>
-                      {services.map((service) => (
-                        <SelectItem key={service} value={service}>
-                          {service}
-                        </SelectItem>
-                      ))}
-                    </SelectContent>
-                  </Select>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
-            <FormField
-              control={form.control}
-              name="message"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>Your Message</FormLabel>
-                  <FormControl>
-                    <Textarea
-                      placeholder="Tell us about your project..."
-                      className="min-h-[120px]"
-                      {...field}
-                    />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
-            {formError && <p className="text-sm font-medium text-destructive">{formError}</p>}
-            <Button type="submit" className="w-full" disabled={isPending}>
-              {isPending ? 'Sending...' : 'Send Message'}
-            </Button>
-          </form>
-        </Form>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+              <div className="text-center">
+                <Button type="submit" size="lg" className="group" disabled={form.formState.isSubmitting}>
+                  Send Message
+                  <ArrowRight className="ml-2 h-5 w-5 transition-transform duration-300 group-hover:translate-x-1" />
+                </Button>
+              </div>
+            </form>
+          </Form>
+        </div>
       </div>
-    </div>
+    </section>
   );
 }

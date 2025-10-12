@@ -1,4 +1,4 @@
-
+'use server';
 
 /**
  * @fileOverview This file defines a Genkit flow to highlight relevant testimonials based on the provided services.
@@ -14,12 +14,12 @@ import {z} from 'genkit';
 const HighlightRelevantTestimonialsInputSchema = z.object({
   testimonials: z
     .array(
-      z.string().describe('A client testimonial about OrbiQ.')
+      z.string().describe('A client testimonial about OrbiQ Digital Services.')
     )
     .describe('A list of client testimonials.'),
   services: z
-    .array(z.string().describe('A service offered by OrbiQ.'))
-    .describe('A list of services offered by OrbiQ.'),
+    .array(z.string().describe('A service offered by OrbiQ Digital Services.'))
+    .describe('A list of services offered by OrbiQ Digital Services.'),
 });
 export type HighlightRelevantTestimonialsInput = z.infer<typeof HighlightRelevantTestimonialsInputSchema>;
 
@@ -42,7 +42,7 @@ const prompt = ai.definePrompt({
   name: 'highlightRelevantTestimonialsPrompt',
   input: {schema: HighlightRelevantTestimonialsInputSchema},
   output: {schema: HighlightRelevantTestimonialsOutputSchema},
-  prompt: `You are an expert marketing assistant specializing in highlighting client testimonials that best showcase the services offered by OrbiQ.
+  prompt: `You are an expert marketing assistant specializing in highlighting client testimonials that best showcase the services offered by OrbiQ Digital Services.
 
 You will receive a list of testimonials and a list of services.
 
