@@ -1,5 +1,4 @@
 import * as React from 'react';
-import { highlightRelevantTestimonials } from '@/ai/flows/highlight-relevant-testimonials';
 import { Card, CardContent, CardFooter } from '@/components/ui/card';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Quote, Linkedin, Twitter, PlayCircle } from 'lucide-react';
@@ -40,12 +39,7 @@ type Testimonial = {
 });
 
 
-export default async function Testimonials() {
-
-  const { relevantTestimonials } = await highlightRelevantTestimonials({
-    testimonials: allTestimonials,
-    services: keyServices,
-  });
+export default function Testimonials() {
 
   const testimonials: Testimonial[] = [
     {
@@ -54,7 +48,7 @@ export default async function Testimonials() {
       title: 'Founder, White Heaven Entertainment & Monkey Madness Pvt Ltd',
       avatar: shubham.src,
       hint: 'man portrait',
-      quote: relevantTestimonials[0] || allTestimonials[0],
+      quote:  allTestimonials[0],
       socials: {
         linkedin: 'https://www.linkedin.com/in/shubhammishra/',
       },
@@ -78,7 +72,7 @@ export default async function Testimonials() {
     //   title: 'Product Manager, Future Solutions',
     //   avatar: 'https://picsum.photos/seed/3/150/150',
     //   hint: 'asian man',
-    //   quote: relevantTestimonials[2] || allTestimonials[5],
+    //   quote: allTestimonials[5],
     //   socials: {
     //     twitter: '#',
     //   },
