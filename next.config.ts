@@ -4,7 +4,7 @@ require('dotenv').config({ path: './.env' });
 
 const nextConfig: NextConfig = {
   /* config options here */
-  output: 'export',
+  // output: 'export',
   trailingSlash: true,
   typescript: {
     ignoreBuildErrors: true,

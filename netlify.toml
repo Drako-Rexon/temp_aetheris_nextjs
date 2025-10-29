@@ -1,3 +1,10 @@
 [build]
   command = "npm run build"
   publish = ".next"
+
+# Tell Netlify to use the Next.js Runtime (for SSR + Server Actions)
+[functions]
+  included_files = ["public/**", ".next/**", "package.json"]
+
+[[plugins]]
+  package = "@netlify/plugin-nextjs"
