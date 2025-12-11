@@ -11,13 +11,15 @@
     --card-foreground: 270 50% 10%;
     --popover: 0 0% 100%;
     --popover-foreground: 270 50% 10%;
-    --primary: 290 100% 50%; /* Vibrant Magenta */
+    --primary: 290 100% 50%;
+    /* Vibrant Magenta */
     --primary-foreground: 0 0% 100%;
     --secondary: 260 100% 95%;
     --secondary-foreground: 290 100% 40%;
     --muted: 270 30% 96%;
     --muted-foreground: 270 10% 40%;
-    --accent: 260 100% 60%; /* Electric Purple */
+    --accent: 260 100% 60%;
+    /* Electric Purple */
     --accent-foreground: 0 0% 100%;
     --destructive: 0 84% 60%;
     --destructive-foreground: 0 0% 100%;
@@ -29,19 +31,23 @@
 
   /* Default Dark Mode - Deep Void with Neon Glows */
   .dark {
-    --background: 270 50% 3%; /* Almost black with purple tint */
+    --background: 270 50% 3%;
+    /* Almost black with purple tint */
     --foreground: 270 20% 96%;
-    --card: 270 50% 5%; /* Slightly lighter than bg */
+    --card: 270 50% 5%;
+    /* Slightly lighter than bg */
     --card-foreground: 270 20% 96%;
     --popover: 270 50% 5%;
     --popover-foreground: 270 20% 96%;
-    --primary: 295 100% 60%; /* Neon Pink/Magenta */
+    --primary: 295 100% 60%;
+    /* Neon Pink/Magenta */
     --primary-foreground: 0 0% 100%;
     --secondary: 270 50% 10%;
     --secondary-foreground: 295 100% 70%;
     --muted: 270 30% 12%;
     --muted-foreground: 270 20% 60%;
-    --accent: 265 100% 65%; /* Bright Violet */
+    --accent: 265 100% 65%;
+    /* Bright Violet */
     --accent-foreground: 0 0% 100%;
     --destructive: 0 62% 30%;
     --destructive-foreground: 0 0% 100%;
@@ -55,6 +61,7 @@
   * {
     @apply border-border;
   }
+
   body {
     @apply bg-background text-foreground;
   }
@@ -62,8 +69,39 @@
 
 @layer utilities {
   @keyframes move-gradient {
-    0% { background-position: 0% 50%; }
-    50% { background-position: 100% 50%; }
-    100% { background-position: 0% 50%; }
+    0% {
+      background-position: 0% 50%;
+    }
+
+    50% {
+      background-position: 100% 50%;
+    }
+
+    100% {
+      background-position: 0% 50%;
+    }
   }
+}
+
+/* Modern Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--primary) / 0.3);
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+  transition: background 0.3s ease;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--primary) / 0.6);
+  border: 2px solid transparent;
+  background-clip: content-box;
 }

@@ -50,15 +50,15 @@ const Header = () => {
 
   return (
     <motion.header
-      initial={{ y: -100 }}
-      animate={{ y: 0 }}
+      initial={{ y: -100, opacity: 0 }}
+      animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.5 }}
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 border-b border-transparent ${isScrolled
-        ? 'bg-background/70 backdrop-blur-md shadow-[0_4px_30px_rgba(0,0,0,0.1)] border-border/50'
-        : 'bg-transparent'
+      className={`fixed top-4 left-0 right-0 mx-auto z-50 transition-all duration-300 w-[95%] max-w-7xl rounded-full border ${isScrolled
+        ? 'bg-background/70 backdrop-blur-md shadow-[0_8px_32px_rgba(0,0,0,0.12)] border-border/50'
+        : 'bg-background/40 backdrop-blur-sm border-transparent'
         }`}
     >
-      <div className="container mx-auto flex h-20 items-center justify-between px-6">
+      <div className="w-full flex h-16 items-center justify-between px-6 md:px-8">
         <Link href="/" className="flex items-center gap-2 group relative">
           <div className="relative w-8 h-8 md:w-10 md:h-10 transition-transform duration-300 group-hover:scale-110">
             <Image src={img} alt='Logo' fill className="object-cover" />
