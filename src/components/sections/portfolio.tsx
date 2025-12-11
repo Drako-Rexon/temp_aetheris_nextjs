@@ -16,7 +16,21 @@ import { motion } from 'framer-motion';
 import img1 from '../../../public/images/1.png';
 import img2 from '../../../public/images/2.png';
 
+import { Button } from '@/components/ui/button';
+import { ExternalLink } from 'lucide-react';
+import Link from 'next/link';
+
 const portfolioItems = [
+  {
+    title: 'Frienzyyy - Start a Conversation',
+    description: 'A revolutionary dating app that prioritizes conversation and compatibility over superficial swipes. Connect through genuine dialogue.',
+    image: 'https://picsum.photos/seed/product/800/600',
+    hint: 'dating app mobile interface',
+    tags: ['Mobile App', 'Full Stack', 'Real-time Chat', 'AI Matching'],
+    longDescription: 'Frienzyyy is designed to break the cycle of superficial dating apps. By enforcing a "conversation-first" approach, we ensure that connections are built on shared interests and values. The app features intelligent ice-breakers, compatibility quizzes, and a secure environment for genuine interactions. It’s not just about meeting someone; it’s about meeting the right someone.',
+    technologies: ['React Native', 'Node.js', 'Socket.io', 'MongoDB', 'AWS'],
+    link: '#', // Add actual link if available
+  },
   {
     title: 'MonkeyMadness Website',
     description: 'We built a bold, jungle-inspired website for MonkeyMadness, blending playful animations with clean navigation to showcase their creative, data-driven brand.',
@@ -25,6 +39,7 @@ const portfolioItems = [
     tags: ['UI/UX Design', 'Web Development', 'Framer Motion', 'ReactJS', 'Tailwind CSS'],
     longDescription: 'We designed and developed a vibrant, personality-packed website for MonkeyMadness — a brand strategy agency that “eats, sleeps, and breathes” creativity. The site blends wild, jungle-inspired visuals with a clean, intuitive layout, reflecting the team’s unique mix of imaginative flair and data-driven expertise. Interactive animations, bold typography, and engaging copy bring their quirky brand identity to life, while the backend ensures fast loading and seamless responsiveness across all devices.',
     technologies: ['UI/UX Design', 'Web Development', 'Framer Motion', 'ReactJS', 'Tailwind CSS'],
+    link: 'https://monkeymadness.com',
   },
   {
     title: 'White Heaven Entertainments Website',
@@ -34,6 +49,7 @@ const portfolioItems = [
     tags: ['Web Development', 'UI/UX Design', 'Framer Motion', 'ReactJS', 'Tailwind CSS', 'SEO'],
     longDescription: 'We crafted a dynamic site for White Heaven Entertainments — a creative events & artist management firm. The platform brings their mission to life with immersive visuals, artist profiles, and event showcases, making it easier for users to explore artists, upcoming events, and get in touch.',
     technologies: ['Next.js', 'Tailwind CSS', 'Headless CMS', 'Responsive Design'],
+    link: 'https://whiteheavenentertainments.com',
   },
   {
     title: 'SaaS Branding Initiative',
@@ -43,6 +59,7 @@ const portfolioItems = [
     tags: ['Brand Strategy'],
     longDescription: 'Our team worked closely with a B2B SaaS client to craft a new brand identity from the ground up. This included market research, competitor analysis, logo design, messaging workshops, and creating a comprehensive brand style guide. The new brand was instrumental in securing a new round of funding and increasing market share.',
     technologies: ['Figma', 'Adobe Illustrator', 'Google Fonts'],
+    link: '#',
   },
   {
     title: 'Health & Wellness Portal',
@@ -52,6 +69,7 @@ const portfolioItems = [
     tags: ['Web Development', 'UI/UX Design'],
     longDescription: 'We designed and built a WCAG-compliant web portal for a major healthcare provider. The platform provides patients with secure access to their health records, appointment scheduling, and educational resources. The user-centered design process ensured the portal is intuitive and accessible for all users, including those with disabilities.',
     technologies: ['React', 'Redux', 'Ruby on Rails', 'WCAG 2.1'],
+    link: '#',
   },
   {
     title: 'Real Estate Analytics Dashboard',
@@ -61,6 +79,7 @@ const portfolioItems = [
     tags: ['Web Development', 'Data Visualization'],
     longDescription: 'We created a powerful data visualization dashboard for a real estate analytics firm. The tool allows agents to track market trends, compare property values, and generate custom reports. Using D3.js, we built interactive charts and maps that make complex data easy to understand and act upon.',
     technologies: ['React', 'D3.js', 'Python (Flask)', 'Google Maps API'],
+    link: '#',
   },
 ];
 
@@ -96,7 +115,7 @@ export default function Portfolio() {
             {portfolioItems.map((item, index) => (
               <CarouselItem key={index} className="md:basis-1/2 lg:basis-1/3 pl-6">
                 <div onClick={() => setSelectedProject(item)} role="button">
-                  <Card className="h-full overflow-hidden border-border/50 bg-card/80 backdrop-blur-sm transition-all duration-300 hover:shadow-2xl hover:-translate-y-2 hover:border-primary/50 cursor-pointer group">
+                  <Card className="h-full overflow-hidden border-border/50 bg-card/80 backdrop-blur-sm transition-all duration-300 hover:shadow-2xl hover:-translate-y-2 hover:border-primary/50 cursor-pointer group flex flex-col">
                     <CardContent className="p-0 relative overflow-hidden aspect-video">
                       <Image
                         src={item.image}
@@ -107,16 +126,21 @@ export default function Portfolio() {
                         data-ai-hint={item.hint}
                       />
                       <div className="absolute inset-0 bg-primary/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
-                        <span className="text-white font-bold text-lg px-4 py-2 border border-white/50 rounded-full backdrop-blur-md">View details</span>
+                        <span className="text-white font-bold text-lg px-4 py-2 border border-white/50 rounded-full backdrop-blur-md">View Details</span>
                       </div>
                     </CardContent>
-                    <CardHeader>
-                      <CardTitle className="line-clamp-1 group-hover:text-primary transition-colors">{item.title}</CardTitle>
-                      <CardDescription className="mt-2 line-clamp-2">{item.description}</CardDescription>
+                    <CardHeader className="flex-grow">
+                      <CardTitle className="line-clamp-1 group-hover:text-primary transition-colors text-xl">{item.title}</CardTitle>
+                      <CardDescription className="mt-2 line-clamp-2 text-base">{item.description}</CardDescription>
                       <div className="mt-4 flex flex-wrap gap-2">
                         {item.tags.slice(0, 3).map(tag => <Badge key={tag} variant="secondary" className="bg-secondary/50">{tag}</Badge>)}
                       </div>
                     </CardHeader>
+                    <div className="p-6 pt-0 mt-auto">
+                      <Button variant="outline" className="w-full group-hover:bg-primary group-hover:text-white transition-colors">
+                        Read Case Study
+                      </Button>
+                    </div>
                   </Card>
                 </div>
               </CarouselItem>
@@ -128,7 +152,7 @@ export default function Portfolio() {
 
         {selectedProject && (
           <Dialog open={!!selectedProject} onOpenChange={() => setSelectedProject(null)}>
-            <DialogContent className="sm:max-w-4xl bg-background/95 backdrop-blur-xl border-primary/20">
+            <DialogContent className="sm:max-w-4xl bg-background/95 backdrop-blur-xl border-primary/20 max-h-[90vh] overflow-y-auto">
               <DialogHeader>
                 <DialogTitle className="text-3xl font-bold font-headline text-primary">{selectedProject.title}</DialogTitle>
                 <div className="mt-2 flex flex-wrap gap-2">
@@ -136,7 +160,7 @@ export default function Portfolio() {
                 </div>
               </DialogHeader>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-8 py-6">
-                <div className="relative rounded-xl overflow-hidden shadow-2xl border border-border/50">
+                <div className="relative rounded-xl overflow-hidden shadow-2xl border border-border/50 aspect-video md:aspect-auto">
                   <Image
                     src={selectedProject.image}
                     alt={selectedProject.title}
@@ -150,14 +174,24 @@ export default function Portfolio() {
                   <DialogDescription className="text-base text-muted-foreground leading-relaxed flex-grow">
                     {selectedProject.longDescription}
                   </DialogDescription>
-                  <div className="mt-8">
-                    <h4 className="font-bold text-lg mb-3 flex items-center">
-                      <span className="w-1 h-6 bg-accent mr-2 rounded-full"></span>
-                      Technologies Used
-                    </h4>
-                    <div className="flex flex-wrap gap-2">
-                      {selectedProject.technologies.map(tech => <Badge key={tech} variant="outline" className="border-primary/30 text-primary">{tech}</Badge>)}
+                  <div className="mt-8 space-y-6">
+                    <div>
+                      <h4 className="font-bold text-lg mb-3 flex items-center">
+                        <span className="w-1 h-6 bg-accent mr-2 rounded-full"></span>
+                        Technologies Used
+                      </h4>
+                      <div className="flex flex-wrap gap-2">
+                        {selectedProject.technologies.map(tech => <Badge key={tech} variant="outline" className="border-primary/30 text-primary">{tech}</Badge>)}
+                      </div>
                     </div>
+
+                    {selectedProject.link && (
+                      <Button asChild className="w-full sm:w-auto text-lg h-12 rounded-full" size="lg">
+                        <Link href={selectedProject.link} target="_blank" rel="noopener noreferrer">
+                          Visit Work <ExternalLink className="ml-2 h-5 w-5" />
+                        </Link>
+                      </Button>
+                    )}
                   </div>
                 </div>
               </div>

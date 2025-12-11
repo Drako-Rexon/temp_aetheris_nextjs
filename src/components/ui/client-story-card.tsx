@@ -1,13 +1,15 @@
-import { Quote } from 'lucide-react';
+import { Quote, Linkedin } from 'lucide-react';
 import Image from 'next/image';
 import { Card, CardContent } from '@/components/ui/card';
 import { cn } from '@/lib/utils';
+import Link from 'next/link';
 
 interface ClientStoryCardProps {
     quote: string;
     author: string;
     role: string;
     avatar?: string; // URL or path to image
+    linkedinUrl?: string;
     className?: string;
 }
 
@@ -16,6 +18,7 @@ export function ClientStoryCard({
     author,
     role,
     avatar,
+    linkedinUrl,
     className,
 }: ClientStoryCardProps) {
     return (
@@ -46,9 +49,16 @@ export function ClientStoryCard({
                     )}
 
                     <div className="flex flex-col">
-                        <cite className="not-italic font-bold text-base text-foreground">
-                            {author}
-                        </cite>
+                        <div className="flex items-center gap-2">
+                            <cite className="not-italic font-bold text-base text-foreground">
+                                {author}
+                            </cite>
+                            {linkedinUrl && (
+                                <Link href={linkedinUrl} target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-[#0077b5] transition-colors">
+                                    <Linkedin size={16} />
+                                </Link>
+                            )}
+                        </div>
                         <span className="text-sm text-muted-foreground/80 font-medium">
                             {role}
                         </span>

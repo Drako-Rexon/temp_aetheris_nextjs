@@ -93,25 +93,17 @@ export default function Testimonials() {
                   author={testimonial.name}
                   role={testimonial.title}
                   avatar={testimonial.avatar}
+                  linkedinUrl={testimonial.socials?.linkedin}
                   className="h-full"
                 />
               ) : (
                 <Card className="flex flex-col h-full overflow-hidden transition-all duration-300 hover:shadow-2xl hover:border-primary/50 dark:bg-card/50 backdrop-blur-sm border-border/50 group">
-                  {testimonial.type === 'video' ? (
-                    <a href={testimonial.videoUrl} target="_blank" rel="noopener noreferrer" className="relative group/video block h-48 w-full overflow-hidden">
-                      <img src={testimonial.videoThumbnail} alt={`Video testimonial from ${testimonial.name}`} className="w-full h-full object-cover transition-transform duration-500 group-hover/video:scale-110" data-ai-hint="video thumbnail" />
-                      <div className="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover/video:opacity-100 transition-opacity duration-300">
-                        <PlayCircle className="h-16 w-16 text-white drop-shadow-lg transform scale-90 group-hover/video:scale-100 transition-transform" />
-                      </div>
-                    </a>
-                  ) : (
-                    <CardContent className="p-8 text-center flex-grow flex flex-col items-center">
-                      <div className="mb-6 p-3 bg-primary/10 rounded-full">
-                        <Quote className="h-8 w-8 text-primary" />
-                      </div>
-                      <p className="text-lg text-muted-foreground italic leading-relaxed">"{testimonial.quote}"</p>
-                    </CardContent>
-                  )}
+                  <a href={testimonial.videoUrl} target="_blank" rel="noopener noreferrer" className="relative group/video block h-48 w-full overflow-hidden">
+                    <img src={testimonial.videoThumbnail} alt={`Video testimonial from ${testimonial.name}`} className="w-full h-full object-cover transition-transform duration-500 group-hover/video:scale-110" data-ai-hint="video thumbnail" />
+                    <div className="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover/video:opacity-100 transition-opacity duration-300">
+                      <PlayCircle className="h-16 w-16 text-white drop-shadow-lg transform scale-90 group-hover/video:scale-100 transition-transform" />
+                    </div>
+                  </a>
                   <CardFooter className="mt-auto flex flex-col items-center gap-4 bg-background/30 p-6 border-t border-border/50">
                     <Avatar className="w-16 h-16 border-2 border-primary/20 shadow-md">
                       <AvatarImage src={testimonial.avatar} alt={testimonial.name} className="object-cover" data-ai-hint={testimonial.hint} />
