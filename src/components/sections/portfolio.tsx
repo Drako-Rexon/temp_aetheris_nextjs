@@ -12,6 +12,7 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/com
 import { Badge } from '@/components/ui/badge';
 import { useState } from 'react';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog';
+import { motion } from 'framer-motion';
 import img1 from '../../../public/images/1.png';
 import img2 from '../../../public/images/2.png';
 
@@ -69,84 +70,101 @@ export default function Portfolio() {
   const [selectedProject, setSelectedProject] = useState<PortfolioItem | null>(null);
 
   return (
-    <div id="portfolio" className="container mx-auto px-4 py-16 sm:py-24">
-      <div className="mb-12 text-center">
-        <h2 className="font-headline text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl">Our Featured Work</h2>
-        <p className="mx-auto mt-4 max-w-2xl text-muted-foreground md:text-xl">
-          We transform ideas into impactful digital products. Here's a glimpse of our capabilities.
-        </p>
-      </div>
-      <Carousel
-        opts={{
-          align: 'start',
-          loop: true,
-        }}
-        className="w-full"
-      >
-        <CarouselContent>
-          {portfolioItems.map((item, index) => (
-            <CarouselItem key={index} className="md:basis-1/2 lg:basis-1/3">
-              <div className="p-1" onClick={() => setSelectedProject(item)} role="button">
-                <Card className="h-full overflow-hidden transition-all duration-300 hover:shadow-lg hover:-translate-y-1 cursor-pointer">
-                  <CardContent className="p-0">
-                    <Image
-                      src={item.image}
-                      alt={item.title}
-                      width={600}
-                      height={400}
-                      className="w-full h-auto object-cover"
-                      data-ai-hint={item.hint}
-                    />
-                  </CardContent>
-                  <CardHeader>
-                    <CardTitle>{item.title}</CardTitle>
-                    <CardDescription className="mt-2">{item.description}</CardDescription>
-                    <div className="mt-4 flex flex-wrap gap-2">
-                      {item.tags.map(tag => <Badge key={tag} variant="secondary">{tag}</Badge>)}
-                    </div>
-                  </CardHeader>
-                </Card>
-              </div>
-            </CarouselItem>
-          ))}
-        </CarouselContent>
-        <CarouselPrevious className="hidden sm:flex" />
-        <CarouselNext className="hidden sm:flex" />
-      </Carousel>
+    <section id="portfolio" className="bg-secondary/20 dark:bg-background py-20 sm:py-32">
+      <div className="container mx-auto px-4">
+        <motion.div
+          className="mb-16 text-center"
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+        >
+          <h2 className="font-headline text-4xl font-bold tracking-tighter sm:text-5xl md:text-6xl mb-4">Our Featured Work</h2>
+          <p className="mx-auto mt-4 max-w-2xl text-muted-foreground md:text-xl">
+            We transform ideas into impactful digital products. Here's a glimpse of our capabilities.
+          </p>
+        </motion.div>
 
-      {selectedProject && (
-        <Dialog open={!!selectedProject} onOpenChange={() => setSelectedProject(null)}>
-          <DialogContent className="sm:max-w-3xl">
-            <DialogHeader>
-              <DialogTitle className="text-3xl font-bold">{selectedProject.title}</DialogTitle>
-              <div className="mt-2 flex flex-wrap gap-2">
-                {selectedProject.tags.map(tag => <Badge key={tag} variant="default">{tag}</Badge>)}
-              </div>
-            </DialogHeader>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 py-4">
-              <div>
-                <Image
-                  src={selectedProject.image}
-                  alt={selectedProject.title}
-                  width={800}
-                  height={600}
-                  className="w-full h-auto rounded-lg object-cover"
-                  data-ai-hint={selectedProject.hint}
-                />
-              </div>
-              <div>
-                <DialogDescription className="text-base text-foreground">
-                  {selectedProject.longDescription}
-                </DialogDescription>
-                <h4 className="font-bold text-lg mt-6 mb-2">Technologies Used</h4>
-                <div className="flex flex-wrap gap-2">
-                  {selectedProject.technologies.map(tech => <Badge key={tech} variant="secondary">{tech}</Badge>)}
+        <Carousel
+          opts={{
+            align: 'start',
+            loop: true,
+          }}
+          className="w-full"
+        >
+          <CarouselContent>
+            {portfolioItems.map((item, index) => (
+              <CarouselItem key={index} className="md:basis-1/2 lg:basis-1/3 pl-6">
+                <div onClick={() => setSelectedProject(item)} role="button">
+                  <Card className="h-full overflow-hidden border-border/50 bg-card/80 backdrop-blur-sm transition-all duration-300 hover:shadow-2xl hover:-translate-y-2 hover:border-primary/50 cursor-pointer group">
+                    <CardContent className="p-0 relative overflow-hidden aspect-video">
+                      <Image
+                        src={item.image}
+                        alt={item.title}
+                        width={600}
+                        height={400}
+                        className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                        data-ai-hint={item.hint}
+                      />
+                      <div className="absolute inset-0 bg-primary/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                        <span className="text-white font-bold text-lg px-4 py-2 border border-white/50 rounded-full backdrop-blur-md">View details</span>
+                      </div>
+                    </CardContent>
+                    <CardHeader>
+                      <CardTitle className="line-clamp-1 group-hover:text-primary transition-colors">{item.title}</CardTitle>
+                      <CardDescription className="mt-2 line-clamp-2">{item.description}</CardDescription>
+                      <div className="mt-4 flex flex-wrap gap-2">
+                        {item.tags.slice(0, 3).map(tag => <Badge key={tag} variant="secondary" className="bg-secondary/50">{tag}</Badge>)}
+                      </div>
+                    </CardHeader>
+                  </Card>
+                </div>
+              </CarouselItem>
+            ))}
+          </CarouselContent>
+          <CarouselPrevious className="hidden sm:flex -left-12 h-12 w-12 border-primary/20 text-primary hover:bg-primary/20" />
+          <CarouselNext className="hidden sm:flex -right-12 h-12 w-12 border-primary/20 text-primary hover:bg-primary/20" />
+        </Carousel>
+
+        {selectedProject && (
+          <Dialog open={!!selectedProject} onOpenChange={() => setSelectedProject(null)}>
+            <DialogContent className="sm:max-w-4xl bg-background/95 backdrop-blur-xl border-primary/20">
+              <DialogHeader>
+                <DialogTitle className="text-3xl font-bold font-headline text-primary">{selectedProject.title}</DialogTitle>
+                <div className="mt-2 flex flex-wrap gap-2">
+                  {selectedProject.tags.map(tag => <Badge key={tag} variant="default" className="bg-primary hover:bg-primary/80">{tag}</Badge>)}
+                </div>
+              </DialogHeader>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-8 py-6">
+                <div className="relative rounded-xl overflow-hidden shadow-2xl border border-border/50">
+                  <Image
+                    src={selectedProject.image}
+                    alt={selectedProject.title}
+                    width={800}
+                    height={600}
+                    className="w-full h-full object-cover"
+                    data-ai-hint={selectedProject.hint}
+                  />
+                </div>
+                <div className="flex flex-col h-full">
+                  <DialogDescription className="text-base text-muted-foreground leading-relaxed flex-grow">
+                    {selectedProject.longDescription}
+                  </DialogDescription>
+                  <div className="mt-8">
+                    <h4 className="font-bold text-lg mb-3 flex items-center">
+                      <span className="w-1 h-6 bg-accent mr-2 rounded-full"></span>
+                      Technologies Used
+                    </h4>
+                    <div className="flex flex-wrap gap-2">
+                      {selectedProject.technologies.map(tech => <Badge key={tech} variant="outline" className="border-primary/30 text-primary">{tech}</Badge>)}
+                    </div>
+                  </div>
                 </div>
               </div>
-            </div>
-          </DialogContent>
-        </Dialog>
-      )}
-    </div>
+            </DialogContent>
+          </Dialog>
+        )}
+      </div>
+    </section>
   );
 }

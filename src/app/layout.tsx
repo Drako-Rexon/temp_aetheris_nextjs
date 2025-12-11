@@ -26,7 +26,7 @@ export default function RootLayout({
       <body className={`${inter.variable} ${poppins.variable} font-body antialiased`}>
         <ThemeProvider
           attribute="class"
-          defaultTheme="dark"
+          defaultTheme="system"
           enableSystem
           disableTransitionOnChange
         >

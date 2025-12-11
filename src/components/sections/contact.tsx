@@ -23,10 +23,9 @@ import {
 import { Textarea } from '@/components/ui/textarea';
 import { useToast } from '@/hooks/use-toast';
 import { contactFormSchema } from '@/lib/schemas';
-import { submitContactForm, type ContactFormState } from '@/lib/actions';
-import { useFormState } from 'react-dom';
-import { useEffect } from 'react';
-import { ArrowRight } from 'lucide-react';
+import { submitContactForm } from '@/lib/actions';
+import { ArrowRight, Send } from 'lucide-react';
+import { motion } from 'framer-motion';
 
 const services = [
   'Web Development',
@@ -68,17 +67,34 @@ export default function Contact() {
   }
 
   return (
-    <section id="contact" className="py-16 sm:py-24">
-      <div className="container mx-auto px-4">
-        <div className="text-center mb-12">
-          <h2 className="font-headline text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl">
-            Let's Build Together
+    <section id="contact" className="py-20 sm:py-32 bg-background relative overflow-hidden">
+      {/* Background blobs */}
+      <div className="absolute top-1/2 left-0 -translate-y-1/2 w-96 h-96 bg-primary/10 blur-[120px] rounded-full pointer-events-none" />
+      <div className="absolute bottom-0 right-0 w-80 h-80 bg-accent/10 blur-[100px] rounded-full pointer-events-none" />
+
+      <div className="container mx-auto px-4 relative z-10">
+        <motion.div
+          className="text-center mb-16"
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+        >
+          <h2 className="font-headline text-4xl font-bold tracking-tighter sm:text-5xl md:text-6xl mb-4">
+            Let's <span className="text-primary">Build</span> Together
           </h2>
           <p className="mx-auto mt-4 max-w-2xl text-muted-foreground md:text-xl">
             Have a project in mind or just want to say hello? Drop us a line.
           </p>
-        </div>
-        <div className="max-w-2xl mx-auto">
+        </motion.div>
+
+        <motion.div
+          className="max-w-2xl mx-auto backdrop-blur-md bg-background/50 border border-border/50 rounded-2xl p-6 sm:p-10 shadow-2xl"
+          initial={{ opacity: 0, scale: 0.95 }}
+          whileInView={{ opacity: 1, scale: 1 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6, delay: 0.2 }}
+        >
           <Form {...form}>
             <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
@@ -87,9 +103,9 @@ export default function Contact() {
                   name="name"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Name</FormLabel>
+                      <FormLabel className="text-base font-medium">Name</FormLabel>
                       <FormControl>
-                        <Input placeholder="Your Name" {...field} />
+                        <Input placeholder="Your Name" {...field} className="bg-background/80 border-border/50 focus:border-primary/50 transition-colors h-11" />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
@@ -100,9 +116,9 @@ export default function Contact() {
                   name="email"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Email</FormLabel>
+                      <FormLabel className="text-base font-medium">Email</FormLabel>
                       <FormControl>
-                        <Input placeholder="your.email@example.com" {...field} />
+                        <Input placeholder="your.email@example.com" {...field} className="bg-background/80 border-border/50 focus:border-primary/50 transition-colors h-11" />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
@@ -114,10 +130,10 @@ export default function Contact() {
                 name="service"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Service of Interest</FormLabel>
+                    <FormLabel className="text-base font-medium">Service of Interest</FormLabel>
                     <Select onValueChange={field.onChange} defaultValue={field.value}>
                       <FormControl>
-                        <SelectTrigger>
+                        <SelectTrigger className="bg-background/80 border-border/50 focus:border-primary/50 h-11">
                           <SelectValue placeholder="Select a service" />
                         </SelectTrigger>
                       </FormControl>
@@ -138,28 +154,27 @@ export default function Contact() {
                 name="message"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Message</FormLabel>
+                    <FormLabel className="text-base font-medium">Message</FormLabel>
                     <FormControl>
                       <Textarea
                         placeholder="Tell us a little bit about your project..."
-                        className="resize-none"
+                        className="resize-none bg-background/80 border-border/50 focus:border-primary/50 transition-colors min-h-[150px]"
                         {...field}
-                        rows={5}
                       />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
                 )}
               />
-              <div className="text-center">
-                <Button type="submit" size="lg" className="group" disabled={form.formState.isSubmitting}>
-                  Send Message
-                  <ArrowRight className="ml-2 h-5 w-5 transition-transform duration-300 group-hover:translate-x-1" />
+              <div className="text-center pt-4">
+                <Button type="submit" size="lg" className="group w-full sm:w-auto min-w-[200px] h-12 text-lg rounded-full shadow-lg shadow-primary/20 hover:shadow-primary/40 transition-all" disabled={form.formState.isSubmitting}>
+                  {form.formState.isSubmitting ? 'Sending...' : 'Send Message'}
+                  {!form.formState.isSubmitting && <Send className="ml-2 h-4 w-4 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1" />}
                 </Button>
               </div>
             </form>
           </Form>
-        </div>
+        </motion.div>
       </div>
     </section>
   );

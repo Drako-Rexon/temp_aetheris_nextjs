@@ -5,7 +5,7 @@ import Link from 'next/link';
 import img from '../../app/logo.png';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
-import { Menu, Orbit } from 'lucide-react';
+import { Menu } from 'lucide-react';
 import { ThemeSwitcher } from '@/components/theme-switcher';
 import {
   DropdownMenu,
@@ -15,8 +15,7 @@ import {
 } from '@/components/ui/dropdown-menu';
 import { ChevronDown } from 'lucide-react';
 import Image from 'next/image';
-
-
+import { motion, AnimatePresence } from 'framer-motion';
 
 const navLinks = [
   { href: '/', label: 'Home' },
@@ -32,7 +31,6 @@ const navLinks = [
     ]
   },
   { href: '/#product', label: 'Our Product' },
-  { href: '/policies', label: 'Policies' },
   { href: '/privacy-policy', label: 'Privacy Policy' },
 ];
 
@@ -51,31 +49,36 @@ const Header = () => {
   const closeMobileMenu = () => setIsMobileMenuOpen(false);
 
   return (
-    <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${isScrolled
-          ? 'bg-background/80 backdrop-blur-sm shadow-md'
-          : 'bg-transparent'
+    <motion.header
+      initial={{ y: -100 }}
+      animate={{ y: 0 }}
+      transition={{ duration: 0.5 }}
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 border-b border-transparent ${isScrolled
+        ? 'bg-background/70 backdrop-blur-md shadow-[0_4px_30px_rgba(0,0,0,0.1)] border-border/50'
+        : 'bg-transparent'
         }`}
     >
-      <div className="container mx-auto flex h-16 items-center justify-between px-4">
-        <Link href="/" className="flex items-center gap-2 font-bold text-lg">
-          {/* <Orbit className="h-6 w-6 text-primary" /> */}
-
-          <Image src={img} alt='Logo' width={30} />
-
-          <span className="font-headline">OrbiQ Solutions</span>
+      <div className="container mx-auto flex h-20 items-center justify-between px-6">
+        <Link href="/" className="flex items-center gap-2 group relative">
+          <div className="relative w-8 h-8 md:w-10 md:h-10 transition-transform duration-300 group-hover:scale-110">
+            <Image src={img} alt='Logo' fill className="object-cover" />
+          </div>
+          <span className="font-headline font-bold text-xl md:text-2xl bg-clip-text text-transparent bg-gradient-to-r from-primary to-accent">OrbiQ Solutions</span>
+          <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-gradient-to-r from-primary to-accent transition-all group-hover:w-full"></span>
         </Link>
-        <nav className="hidden items-center gap-6 md:flex">
+
+        {/* Desktop Navigation */}
+        <nav className="hidden items-center gap-8 md:flex">
           {navLinks.map((link) =>
             link.isDropdown ? (
               <DropdownMenu key={link.label}>
-                <DropdownMenuTrigger className="flex items-center text-sm font-medium text-muted-foreground transition-colors hover:text-primary outline-none">
+                <DropdownMenuTrigger className="flex items-center text-sm font-medium text-foreground/80 transition-colors hover:text-primary outline-none group">
                   {link.label}
-                  <ChevronDown className="ml-1 h-4 w-4" />
+                  <ChevronDown className="ml-1 h-4 w-4 transition-transform group-data-[state=open]:rotate-180" />
                 </DropdownMenuTrigger>
-                <DropdownMenuContent>
+                <DropdownMenuContent className="w-56 bg-background/95 backdrop-blur-xl border-border/50 animate-in fade-in-80 zoom-in-95 data-[side=bottom]:slide-in-from-top-2">
                   {link.items?.map((item) => (
-                    <DropdownMenuItem key={item.href} asChild>
+                    <DropdownMenuItem key={item.href} asChild className="focus:bg-primary/10 focus:text-primary cursor-pointer">
                       <Link href={item.href}>{item.label}</Link>
                     </DropdownMenuItem>
                   ))}
@@ -85,55 +88,68 @@ const Header = () => {
               <Link
                 key={link.href}
                 href={link.href!}
-                className="text-sm font-medium text-muted-foreground transition-colors hover:text-primary"
+                className="relative text-sm font-medium text-foreground/80 transition-colors hover:text-primary"
               >
                 {link.label}
               </Link>
             )
           )}
-          <ThemeSwitcher />
+          <div className="pl-4 border-l border-border/50">
+            <ThemeSwitcher />
+          </div>
         </nav>
+
+        {/* Mobile Menu */}
         <div className="md:hidden">
           <Sheet open={isMobileMenuOpen} onOpenChange={setIsMobileMenuOpen}>
             <SheetTrigger asChild>
-              <Button variant="ghost" size="icon">
+              <Button variant="ghost" size="icon" className="hover:bg-primary/10">
                 <Menu className="h-6 w-6" />
                 <span className="sr-only">Open menu</span>
               </Button>
             </SheetTrigger>
-            <SheetContent side="right">
-              <div className="flex flex-col items-start gap-6 p-6">
-                <Link href="/" onClick={closeMobileMenu} className="flex items-center gap-2 font-bold text-lg mb-4">
-                  <Orbit className="h-6 w-6 text-primary" />
-                  <span className='font-headline'>OrbiQ Solutions</span>
-                </Link>
-                {navLinks.map((link) => (
-                  link.isDropdown ? (
-                    <div key={link.label} className="flex flex-col items-start gap-4">
-                      <p className="text-lg font-medium text-foreground">{link.label}</p>
-                      {link.items?.map(item => (
-                        <Link
-                          key={item.href}
-                          href={item.href}
-                          onClick={closeMobileMenu}
-                          className="text-base font-medium text-muted-foreground transition-colors hover:text-primary pl-4"
-                        >
-                          {item.label}
-                        </Link>
-                      ))}
-                    </div>
-                  ) : (
-                    <Link
-                      key={link.href}
-                      href={link.href!}
-                      onClick={closeMobileMenu}
-                      className="text-lg font-medium text-foreground transition-colors hover:text-primary"
-                    >
-                      {link.label}
-                    </Link>
-                  )
-                ))}
-                <div className="mt-auto pt-6">
+            <SheetContent side="right" className="w-[300px] border-l-border/50 bg-background/95 backdrop-blur-xl">
+              <div className="flex flex-col h-full">
+                <div className="flex items-center gap-2 mb-8 mt-2">
+                  <div className="relative w-8 h-8">
+                    <Image src={img} alt='Logo' fill className="object-cover" />
+                  </div>
+                  <span className='font-headline font-bold text-lg bg-clip-text text-transparent bg-gradient-to-r from-primary to-accent'>OrbiQ Solutions</span>
+                </div>
+
+                <div className="flex flex-col gap-6">
+                  {navLinks.map((link) => (
+                    link.isDropdown ? (
+                      <div key={link.label} className="space-y-3">
+                        <p className="font-semibold text-primary">{link.label}</p>
+                        <div className="flex flex-col gap-2 pl-4 border-l-2 border-border">
+                          {link.items?.map(item => (
+                            <Link
+                              key={item.href}
+                              href={item.href}
+                              onClick={closeMobileMenu}
+                              className="text-sm text-foreground/70 hover:text-primary transition-colors"
+                            >
+                              {item.label}
+                            </Link>
+                          ))}
+                        </div>
+                      </div>
+                    ) : (
+                      <Link
+                        key={link.href}
+                        href={link.href!}
+                        onClick={closeMobileMenu}
+                        className="text-lg font-medium text-foreground hover:text-primary transition-colors"
+                      >
+                        {link.label}
+                      </Link>
+                    )
+                  ))}
+                </div>
+
+                <div className="mt-auto pt-6 border-t border-border/50 flex justify-between items-center">
+                  <span className="text-sm text-muted-foreground">Switch Theme</span>
                   <ThemeSwitcher />
                 </div>
               </div>
@@ -141,7 +157,7 @@ const Header = () => {
           </Sheet>
         </div>
       </div>
-    </header>
+    </motion.header>
   );
 };
 
