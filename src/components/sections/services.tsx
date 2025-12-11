@@ -105,14 +105,15 @@ export default function Services() {
           </p>
         </motion.div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-7xl mx-auto">
+        <div className="flex flex-wrap justify-center gap-8 max-w-7xl mx-auto">
           {services.map((service, index) => (
-            <ServiceCard
-              key={index}
-              service={service}
-              index={index}
-              onClick={() => setSelectedService(service)}
-            />
+            <div key={index} className="w-full sm:w-[calc(50%-1rem)] lg:w-[calc(33.333%-2rem)] flex-grow-0 flex-shrink-0">
+              <ServiceCard
+                service={service}
+                index={index}
+                onClick={() => setSelectedService(service)}
+              />
+            </div>
           ))}
         </div>
 

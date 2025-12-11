@@ -30,7 +30,6 @@ const navLinks = [
       { href: '/#agile-consulting', label: 'Agile Consulting' },
     ]
   },
-  { href: '/#product', label: 'Our Product' },
   { href: '/privacy-policy', label: 'Privacy Policy' },
 ];
 
