@@ -4,56 +4,48 @@
 
 @layer base {
   :root {
-    /* Light Mode - Crisp & Clean with Vibrant Accents */
-    --background: 270 50% 98%;
-    --foreground: 270 50% 10%;
+    --background: 240 10% 98%;
+    --foreground: 240 10% 3.9%;
     --card: 0 0% 100%;
-    --card-foreground: 270 50% 10%;
+    --card-foreground: 240 10% 3.9%;
     --popover: 0 0% 100%;
-    --popover-foreground: 270 50% 10%;
-    --primary: 290 100% 50%;
-    /* Vibrant Magenta */
-    --primary-foreground: 0 0% 100%;
-    --secondary: 260 100% 95%;
-    --secondary-foreground: 290 100% 40%;
-    --muted: 270 30% 96%;
-    --muted-foreground: 270 10% 40%;
-    --accent: 260 100% 60%;
-    /* Electric Purple */
-    --accent-foreground: 0 0% 100%;
-    --destructive: 0 84% 60%;
-    --destructive-foreground: 0 0% 100%;
-    --border: 270 30% 90%;
-    --input: 270 30% 90%;
-    --ring: 290 100% 50%;
+    --popover-foreground: 240 10% 3.9%;
+    --primary: 262 83% 58%;
+    --primary-foreground: 210 20% 98%;
+    --secondary: 199 89% 48%;
+    --secondary-foreground: 210 20% 98%;
+    --muted: 240 4.8% 95.9%;
+    --muted-foreground: 240 3.8% 46.1%;
+    --accent: 322 81% 55%;
+    --accent-foreground: 210 20% 98%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 20% 98%;
+    --border: 240 5.9% 90%;
+    --input: 240 5.9% 90%;
+    --ring: 262 83% 58%;
     --radius: 0.75rem;
   }
 
-  /* Default Dark Mode - Deep Void with Neon Glows */
   .dark {
-    --background: 270 50% 3%;
-    /* Almost black with purple tint */
-    --foreground: 270 20% 96%;
-    --card: 270 50% 5%;
-    /* Slightly lighter than bg */
-    --card-foreground: 270 20% 96%;
-    --popover: 270 50% 5%;
-    --popover-foreground: 270 20% 96%;
-    --primary: 295 100% 60%;
-    /* Neon Pink/Magenta */
-    --primary-foreground: 0 0% 100%;
-    --secondary: 270 50% 10%;
-    --secondary-foreground: 295 100% 70%;
-    --muted: 270 30% 12%;
-    --muted-foreground: 270 20% 60%;
-    --accent: 265 100% 65%;
-    /* Bright Violet */
-    --accent-foreground: 0 0% 100%;
-    --destructive: 0 62% 30%;
-    --destructive-foreground: 0 0% 100%;
-    --border: 270 50% 12%;
-    --input: 270 50% 12%;
-    --ring: 295 100% 60%;
+    --background: 240 10% 4%;
+    --foreground: 0 0% 98%;
+    --card: 240 10% 6%;
+    --card-foreground: 0 0% 98%;
+    --popover: 240 10% 6%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 262 83% 58%;
+    --primary-foreground: 210 20% 98%;
+    --secondary: 199 89% 48%;
+    --secondary-foreground: 210 20% 98%;
+    --muted: 240 3.7% 15.9%;
+    --muted-foreground: 240 5% 64.9%;
+    --accent: 322 81% 55%;
+    --accent-foreground: 210 20% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 20% 98%;
+    --border: 240 3.7% 15.9%;
+    --input: 240 3.7% 15.9%;
+    --ring: 262 83% 58%;
   }
 }
 
@@ -61,47 +53,27 @@
   * {
     @apply border-border;
   }
-
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground selection:bg-primary/30;
   }
 }
 
 @layer utilities {
-  @keyframes move-gradient {
-    0% {
-      background-position: 0% 50%;
-    }
-
-    50% {
-      background-position: 100% 50%;
-    }
-
-    100% {
-      background-position: 0% 50%;
-    }
+  .glass-card {
+    @apply bg-background/40 backdrop-blur-xl border border-white/10 shadow-2xl;
   }
-}
+  
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-primary via-secondary to-accent;
+  }
 
-/* Modern Scrollbar */
-::-webkit-scrollbar {
-  width: 10px;
-}
+  @keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-20px); }
+    100% { transform: translateY(0px); }
+  }
 
-::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-::-webkit-scrollbar-thumb {
-  background: hsl(var(--primary) / 0.3);
-  border-radius: 999px;
-  border: 2px solid transparent;
-  background-clip: content-box;
-  transition: background 0.3s ease;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: hsl(var(--primary) / 0.6);
-  border: 2px solid transparent;
-  background-clip: content-box;
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
 }

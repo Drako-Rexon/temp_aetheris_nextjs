@@ -28,12 +28,11 @@ import { ArrowRight, Send } from 'lucide-react';
 import { motion } from 'framer-motion';
 
 const services = [
-  'Web Development',
-  'Mobile App Development',
-  'UI/UX Design',
-  'Cloud & DevOps',
-  'AI & Automation',
-  'Other',
+  'Systems Engineering',
+  'AI Integration',
+  'Product Design',
+  'Cloud Infrastructure',
+  'Strategic Consulting',
 ];
 
 export default function Contact() {
@@ -53,128 +52,132 @@ export default function Contact() {
     const result = await submitContactForm(values);
     if (result.success) {
       toast({
-        title: 'Message Sent!',
-        description: 'Thank you for reaching out. We will get back to you shortly.',
+        title: 'Transmission Received',
+        description: 'Our agents will analyze your project and respond within 24 standard hours.',
       });
       form.reset();
     } else {
       toast({
         variant: 'destructive',
-        title: 'Uh oh! Something went wrong.',
-        description: result.message || 'There was a problem with your request.',
+        title: 'Network Error',
+        description: result.message || 'The uplink failed. Please try again.',
       });
     }
   }
 
   return (
-    <section id="contact" className="py-20 sm:py-32 bg-background relative overflow-hidden">
-      {/* Background blobs */}
-      <div className="absolute top-1/2 left-0 -translate-y-1/2 w-96 h-96 bg-primary/10 blur-[120px] rounded-full pointer-events-none" />
-      <div className="absolute bottom-0 right-0 w-80 h-80 bg-accent/10 blur-[100px] rounded-full pointer-events-none" />
-
-      <div className="container mx-auto px-4 relative z-10">
-        <motion.div
-          className="text-center mb-16"
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-        >
-          <h2 className="font-headline text-4xl font-bold tracking-tighter sm:text-5xl md:text-6xl mb-4">
-            Let's <span className="text-primary">Build</span> Together
-          </h2>
-          <p className="mx-auto mt-4 max-w-2xl text-muted-foreground md:text-xl">
-            Have a project in mind or just want to say hello? Drop us a line.
-          </p>
-        </motion.div>
-
-        <motion.div
-          className="max-w-2xl mx-auto backdrop-blur-md bg-background/50 border border-border/50 rounded-2xl p-6 sm:p-10 shadow-2xl"
-          initial={{ opacity: 0, scale: 0.95 }}
-          whileInView={{ opacity: 1, scale: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6, delay: 0.2 }}
-        >
-          <Form {...form}>
-            <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                <FormField
-                  control={form.control}
-                  name="name"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel className="text-base font-medium">Name</FormLabel>
-                      <FormControl>
-                        <Input placeholder="Your Name" {...field} className="bg-background/80 border-border/50 focus:border-primary/50 transition-colors h-11" />
-                      </FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
-                <FormField
-                  control={form.control}
-                  name="email"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel className="text-base font-medium">Email</FormLabel>
-                      <FormControl>
-                        <Input placeholder="your.email@example.com" {...field} className="bg-background/80 border-border/50 focus:border-primary/50 transition-colors h-11" />
-                      </FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
+    <section id="contact" className="py-32 bg-background relative">
+      <div className="container mx-auto px-6">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-20 items-start">
+          <motion.div
+            initial={{ opacity: 0, x: -30 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+          >
+            <h2 className="font-headline text-5xl md:text-7xl font-bold tracking-tighter mb-8">
+              Let's Build the <span className="text-gradient">Unseen</span>
+            </h2>
+            <p className="text-xl text-muted-foreground mb-12 max-w-lg leading-relaxed">
+              Ready to launch your next digital frontier? We're looking for partners who want to disrupt markets and set new standards.
+            </p>
+            <div className="space-y-6">
+              <div className="glass-card p-6 rounded-2xl flex items-center gap-4">
+                <div className="h-12 w-12 rounded-xl bg-primary/10 flex items-center justify-center text-primary">
+                  <Send className="h-6 w-6" />
+                </div>
+                <div>
+                  <p className="text-sm font-bold uppercase tracking-widest opacity-50">Direct Uplink</p>
+                  <p className="text-lg font-medium">hello@aetheris.dynamics</p>
+                </div>
               </div>
-              <FormField
-                control={form.control}
-                name="service"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel className="text-base font-medium">Service of Interest</FormLabel>
-                    <Select onValueChange={field.onChange} defaultValue={field.value}>
+            </div>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="glass-card p-8 md:p-12 rounded-[32px]"
+          >
+            <Form {...form}>
+              <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                  <FormField
+                    control={form.control}
+                    name="name"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel className="text-xs font-bold uppercase tracking-widest">Identify</FormLabel>
+                        <FormControl>
+                          <Input placeholder="Your Name" className="h-12 bg-white/5 border-white/10" {...field} />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                  <FormField
+                    control={form.control}
+                    name="email"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel className="text-xs font-bold uppercase tracking-widest">Protocol</FormLabel>
+                        <FormControl>
+                          <Input placeholder="your.email@network.com" className="h-12 bg-white/5 border-white/10" {...field} />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                </div>
+                <FormField
+                  control={form.control}
+                  name="service"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel className="text-xs font-bold uppercase tracking-widest">Project Type</FormLabel>
+                      <Select onValueChange={field.onChange} defaultValue={field.value}>
+                        <FormControl>
+                          <SelectTrigger className="h-12 bg-white/5 border-white/10">
+                            <SelectValue placeholder="Select a service" />
+                          </SelectTrigger>
+                        </FormControl>
+                        <SelectContent className="glass-card">
+                          {services.map((service) => (
+                            <SelectItem key={service} value={service}>
+                              {service}
+                            </SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+                <FormField
+                  control={form.control}
+                  name="message"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel className="text-xs font-bold uppercase tracking-widest">Manifesto</FormLabel>
                       <FormControl>
-                        <SelectTrigger className="bg-background/80 border-border/50 focus:border-primary/50 h-11">
-                          <SelectValue placeholder="Select a service" />
-                        </SelectTrigger>
+                        <Textarea
+                          placeholder="Tell us about the frontier you're exploring..."
+                          className="min-h-[150px] bg-white/5 border-white/10 resize-none"
+                          {...field}
+                        />
                       </FormControl>
-                      <SelectContent>
-                        {services.map((service) => (
-                          <SelectItem key={service} value={service}>
-                            {service}
-                          </SelectItem>
-                        ))}
-                      </SelectContent>
-                    </Select>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-              <FormField
-                control={form.control}
-                name="message"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel className="text-base font-medium">Message</FormLabel>
-                    <FormControl>
-                      <Textarea
-                        placeholder="Tell us a little bit about your project..."
-                        className="resize-none bg-background/80 border-border/50 focus:border-primary/50 transition-colors min-h-[150px]"
-                        {...field}
-                      />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-              <div className="text-center pt-4">
-                <Button type="submit" size="lg" className="group w-full sm:w-auto min-w-[200px] h-12 text-lg rounded-full shadow-lg shadow-primary/20 hover:shadow-primary/40 transition-all" disabled={form.formState.isSubmitting}>
-                  {form.formState.isSubmitting ? 'Sending...' : 'Send Message'}
-                  {!form.formState.isSubmitting && <Send className="ml-2 h-4 w-4 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1" />}
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+                <Button type="submit" size="lg" className="w-full h-14 text-lg group bg-primary shadow-xl shadow-primary/20" disabled={form.formState.isSubmitting}>
+                  Initiate Transmission
+                  <ArrowRight className="ml-2 h-5 w-5 transition-transform duration-300 group-hover:translate-x-1" />
                 </Button>
-              </div>
-            </form>
-          </Form>
-        </motion.div>
+              </form>
+            </Form>
+          </motion.div>
+        </div>
       </div>
     </section>
   );

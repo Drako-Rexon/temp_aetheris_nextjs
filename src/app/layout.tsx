@@ -12,8 +12,8 @@ const poppins = Poppins({
 });
 
 export const metadata: Metadata = {
-  title: "OrbiQ Solutions",
-  description: "Crafting Digital Excellence",
+  title: "Aetheris | Pioneering Digital Frontiers",
+  description: "Architecting futuristic software solutions for modern startups.",
 };
 
 export default function RootLayout({
@@ -26,7 +26,7 @@ export default function RootLayout({
       <body className={`${inter.variable} ${poppins.variable} font-body antialiased`}>
         <ThemeProvider
           attribute="class"
-          defaultTheme="system"
+          defaultTheme="dark"
           enableSystem
           disableTransitionOnChange
         >

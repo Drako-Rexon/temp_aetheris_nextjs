@@ -1,150 +1,113 @@
 'use client';
 
-
 import { motion } from 'framer-motion';
-import { Code, Smartphone, Palette, Cloud, Bot, ArrowRight, ArrowUpRight } from 'lucide-react';
-import { Card, CardContent, CardTitle, CardHeader, CardDescription } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
-import { useState } from 'react';
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog';
-import { Badge } from '@/components/ui/badge';
+import { Code, Smartphone, Palette, Cloud, Bot, Layers } from 'lucide-react';
+import { Card, CardContent, CardTitle } from '@/components/ui/card';
 
 const services = [
   {
-    icon: <Code className="h-10 w-10" />,
-    title: 'Web Development',
-    description: 'We build high-performance, scalable web applications using modern technologies to drive your business forward.',
-    longDescription: 'Our web development service focuses on creating robust, scalable, and secure web applications. We utilize the latest frameworks like Next.js and React to deliver lightning-fast performance and SEO-friendly structures. From simple landing pages to complex enterprise dashboards, we ensure your web presence is future-proof and accessible on all devices.',
-    features: ['Custom Web App Development', 'E-commerce Solutions', 'Progressive Web Apps (PWA)', 'API Integration', 'CMS Development'],
+    icon: <Code className="h-8 w-8" />,
+    title: 'Web Systems',
+    description: 'Ultra-fast, React-based architectures designed for massive scale and seamless user transitions.',
+    details: 'We utilize Next.js 15, Turbopack, and edge computing to ensure your platform loads in milliseconds globally.',
   },
   {
-    icon: <Smartphone className="h-10 w-10" />,
-    title: 'Mobile App Development',
-    description: 'From iOS to Android, we create seamless mobile experiences that connect you with your users on any device.',
-    longDescription: 'We design and develop native and cross-platform mobile applications that provide exceptional user experiences. Whether you need an iOS app, an Android app, or a solution that works flawlessly on both, our team utilizes technologies like React Native and Flutter to speed up development without compromising quality.',
-    features: ['iOS & Android App Development', 'Cross-Platform Solutions', 'App Store Optimization (ASO)', 'Mobile UI/UX Design', 'App Maintenance & Support'],
+    icon: <Bot className="h-8 w-8" />,
+    title: 'AI Synthesis',
+    description: 'Integrating LLMs and generative agents directly into your business workflows for automated growth.',
+    details: 'Custom vector databases, semantic search, and agentic workflows built with Genkit and Gemini.',
   },
   {
-    icon: <Palette className="h-10 w-10" />,
-    title: 'UI/UX Design',
-    description: 'Our design team crafts intuitive and beautiful user interfaces that provide an exceptional user experience.',
-    longDescription: 'User experience is at the heart of everything we do. Our design process involves deep user research, wireframing, prototyping, and usability testing. We create visually stunning interfaces that are not just beautiful but also intuitive, guiding users effortlessly towards their goals and increasing conversion rates.',
-    features: ['User Research & Personas', 'Wireframing & Prototyping', 'Visual Design Systems', 'Usability Testing', 'Interaction Design'],
+    icon: <Smartphone className="h-8 w-8" />,
+    title: 'Mobile Core',
+    description: 'Native-feel applications that live in the pockets of your users, built with cross-platform excellence.',
+    details: 'React Native & Expo solutions that share 90% of business logic with your web platform.',
   },
   {
-    icon: <Cloud className="h-10 w-10" />,
-    title: 'Cloud & DevOps',
-    description: 'We provide cloud infrastructure and DevOps solutions to streamline your development and deployment processes.',
-    longDescription: 'Optimize your infrastructure and accelerate your deployment cycles with our Cloud and DevOps services. We help you migrate to the cloud, set up continuous integration and delivery (CI/CD) pipelines, and ensure your applications are secure, scalable, and highly available using providers like AWS, Azure, and Google Cloud.',
-    features: ['Cloud Migration Strategy', 'CI/CD Pipeline Setup', 'Infrastructure as Code (IaC)', 'Security & Compliance', 'Performance Monitoring'],
+    icon: <Palette className="h-8 w-8" />,
+    title: 'Aesthetic UX',
+    description: 'Design that feels like the future. Minimal, intuitive, and focused on functional beauty.',
+    details: 'Hi-fidelity prototypes, user journey mapping, and a focus on micro-interactions that delight.',
   },
   {
-    icon: <Bot className="h-10 w-10" />,
-    title: 'AI & Automation',
-    description: 'Leverage the power of AI to automate tasks, gain insights from data, and create intelligent applications.',
-    longDescription: 'Transform your business with the power of Artificial Intelligence. We help you integrate machine learning models, natural language processing, and automation bots to streamline operations, personalize user experiences, and uncover valuable insights from your data.',
-    features: ['Machine Learning Integration', 'Chatbot Development', 'Process Automation (RPA)', 'Data Analytics & Insights', 'Computer Vision Solutions'],
+    icon: <Cloud className="h-8 w-8" />,
+    title: 'Cloud Edge',
+    description: 'Serverless deployment strategies that minimize costs while maximizing uptime and security.',
+    details: 'Terraform, Docker, and Kubernetes management optimized for Firebase and Google Cloud.',
+  },
+  {
+    icon: <Layers className="h-8 w-8" />,
+    title: 'Agile Strategy',
+    description: 'Consulting that scales your team alongside your code. Sprint-ready from day zero.',
+    details: 'Technical debt audits, workflow optimization, and fractional CTO services for rapid growth.',
   },
 ];
 
-type ServiceItem = (typeof services)[0];
-
-const ServiceCard = ({ service, index, onClick }: { service: ServiceItem, index: number, onClick: () => void }) => {
+const ServiceCard = ({ service, index }: { service: typeof services[0], index: number }) => {
   return (
     <motion.div
-      initial={{ opacity: 0, y: 20 }}
+      initial={{ opacity: 0, y: 40 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
-      transition={{ duration: 0.5, delay: index * 0.1 }}
-      className="h-full"
+      transition={{ duration: 0.6, delay: index * 0.1 }}
+      className="group relative h-[400px] w-full [perspective:1000px]"
     >
-      <Card className="h-full flex flex-col bg-background/50 border-primary/10 shadow-lg hover:shadow-xl hover:border-primary/30 transition-all duration-300 group overflow-hidden relative">
-        <div className="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
-          {service.icon}
-        </div>
-
-        <CardHeader>
-          <div className="mb-4 w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center text-primary group-hover:scale-110 transition-transform duration-300">
+      <div className="relative h-full w-full transition-all duration-700 [transform-style:preserve-3d] group-hover:[transform:rotateY(180deg)]">
+        {/* Front Side */}
+        <div className="absolute inset-0 w-full h-full glass-card rounded-3xl [backface-visibility:hidden] flex flex-col items-center justify-center p-8 text-center">
+          <div className="mb-6 p-5 rounded-2xl bg-primary/10 text-primary group-hover:scale-110 transition-transform duration-500">
             {service.icon}
           </div>
-          <CardTitle className="text-2xl font-bold">{service.title}</CardTitle>
-        </CardHeader>
-        <CardContent className="flex flex-col flex-grow">
-          <CardDescription className="text-base mb-6 flex-grow">{service.description}</CardDescription>
-          <Button variant="outline" className="w-full mt-auto group-hover:bg-primary group-hover:text-white transition-colors border-primary/20" onClick={onClick}>
-            Read More <ArrowRight className="ml-2 h-4 w-4" />
-          </Button>
-        </CardContent>
-      </Card>
+          <h3 className="font-headline text-2xl font-bold mb-4">{service.title}</h3>
+          <p className="text-muted-foreground leading-relaxed">{service.description}</p>
+          <div className="absolute bottom-8 text-[10px] uppercase tracking-widest font-black text-primary/40">Hover to expand</div>
+        </div>
+
+        {/* Back Side */}
+        <div className="absolute inset-0 w-full h-full bg-primary rounded-3xl [transform:rotateY(180deg)] [backface-visibility:hidden] flex flex-col items-center justify-center p-8 text-center text-white overflow-hidden">
+          <div className="absolute top-0 right-0 p-12 bg-white/10 rounded-full -mr-16 -mt-16 blur-2xl" />
+          <h3 className="font-headline text-2xl font-bold mb-6">Capabilities</h3>
+          <p className="text-lg opacity-90 leading-relaxed mb-8">{service.details}</p>
+          <div className="flex gap-2">
+            <div className="h-1 w-8 bg-white/40 rounded-full" />
+            <div className="h-1 w-8 bg-white rounded-full" />
+            <div className="h-1 w-8 bg-white/40 rounded-full" />
+          </div>
+        </div>
+      </div>
     </motion.div>
   );
 };
 
 export default function Services() {
-  const [selectedService, setSelectedService] = useState<ServiceItem | null>(null);
-
   return (
-    <section id="services" className="py-20 sm:py-32 bg-background relative overflow-hidden">
-      {/* Background decoration */}
-      <div className="absolute top-0 right-0 -translate-y-1/2 translate-x-1/2 w-96 h-96 bg-primary/20 blur-[100px] rounded-full opacity-50 pointer-events-none" />
-      <div className="absolute bottom-0 left-0 translate-y-1/2 -translate-x-1/2 w-96 h-96 bg-accent/20 blur-[100px] rounded-full opacity-50 pointer-events-none" />
-
-      <div className="container mx-auto px-4 relative z-10">
-        <motion.div
-          className="mb-16 text-center"
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-        >
-          <h2 className="font-headline text-4xl font-bold tracking-tighter sm:text-5xl md:text-6xl mb-4">
-            <span className="bg-clip-text text-transparent bg-gradient-to-r from-primary via-accent to-purple-500">Our Expertise</span>
-          </h2>
-          <p className="mx-auto mt-4 max-w-2xl text-muted-foreground md:text-xl">
-            As a premier software solutions agency, we craft digital experiences that redefine industries.
-          </p>
-        </motion.div>
-
-        <div className="flex flex-wrap justify-center gap-8 max-w-7xl mx-auto">
+    <section id="services" className="py-32 relative bg-background overflow-hidden">
+      <div className="container mx-auto px-6">
+        <div className="max-w-3xl mb-20">
+          <motion.h2 
+            initial={{ opacity: 0, x: -20 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            className="font-headline text-4xl md:text-6xl font-bold mb-6"
+          >
+            Engineering <br /><span className="text-gradient">Possibilities</span>
+          </motion.h2>
+          <motion.p 
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            viewport={{ once: true }}
+            transition={{ delay: 0.2 }}
+            className="text-xl text-muted-foreground"
+          >
+            We deploy advanced technologies to solve the most complex digital challenges.
+          </motion.p>
+        </div>
+        
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {services.map((service, index) => (
-            <div key={index} className="w-full sm:w-[calc(50%-1rem)] lg:w-[calc(33.333%-2rem)] flex-grow-0 flex-shrink-0">
-              <ServiceCard
-                service={service}
-                index={index}
-                onClick={() => setSelectedService(service)}
-              />
-            </div>
+            <ServiceCard key={index} service={service} index={index} />
           ))}
         </div>
-
-        {selectedService && (
-          <Dialog open={!!selectedService} onOpenChange={() => setSelectedService(null)}>
-            <DialogContent className="sm:max-w-xl bg-background/95 backdrop-blur-xl border-primary/20">
-              <DialogHeader>
-                <div className="mb-4 w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center text-primary">
-                  {selectedService.icon}
-                </div>
-                <DialogTitle className="text-3xl font-bold font-headline text-primary mb-2">{selectedService.title}</DialogTitle>
-              </DialogHeader>
-
-              <DialogDescription className="text-base text-foreground leading-relaxed">
-                {selectedService.longDescription}
-              </DialogDescription>
-
-              <div className="mt-6">
-                <h4 className="font-bold text-lg mb-3">Key Features</h4>
-                <ul className="grid grid-cols-1 gap-2">
-                  {selectedService.features?.map((feature, i) => (
-                    <li key={i} className="flex items-center text-muted-foreground">
-                      <div className="w-1.5 h-1.5 rounded-full bg-accent mr-3" />
-                      {feature}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </DialogContent>
-          </Dialog>
-        )}
       </div>
     </section>
   );

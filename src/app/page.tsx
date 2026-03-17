@@ -2,10 +2,10 @@ import Header from '@/components/layout/header';
 import Footer from '@/components/layout/footer';
 import Hero from '@/components/sections/hero';
 import Services from '@/components/sections/services';
+import Product from '@/components/sections/product';
 import Testimonials from '@/components/sections/testimonials';
 import Portfolio from '@/components/sections/portfolio';
 import Contact from '@/components/sections/contact';
-import ProjectConstraints from '@/components/sections/project-constraints';
 
 export default function Home() {
   return (
@@ -14,8 +14,8 @@ export default function Home() {
       <main className="flex-1">
         <Hero />
         <Services />
-        <ProjectConstraints />
         <Portfolio />
+        <Product />
         <Testimonials />
         <Contact />
       </main>
